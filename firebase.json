@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "myrobogo",
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "**/.*", "README.md", "CNAME", "node_modules/**"]
+  }
+}
