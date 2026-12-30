@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyRoboGo</title>
+<meta name="description" content="A delivery robot your whole neighborhood can share. Coming soon.">
+<meta property="og:title" content="MyRoboGo">
+<meta property="og:description" content="A delivery robot your whole neighborhood can share. Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myrobogo.com/">
+<meta property="og:image" content="https://myrobogo.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e2547">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e2547'/%3E%3Crect x='5' y='8' width='22' height='14' rx='5' fill='%23ffc629'/%3E%3Crect x='14' y='11' width='11' height='7' rx='3' fill='%232b1638'/%3E%3Ccircle cx='10' cy='24' r='4' fill='%232b1638'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%232b1638'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#0b1526;color:#fff;font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{position:relative;height:clamp(480px,74svh,1000px);background:#0e2547 url(poster.jpg) center/cover;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+.ready canvas{opacity:1}
+header::after{content:'';position:absolute;inset:0 0 58%;background:linear-gradient(#08142cd0,#08142c70 55%,#08142c00);pointer-events:none}
+.words{position:relative;z-index:1;padding:clamp(22px,4.5vh,52px) 16px 0;text-align:center;pointer-events:none}
+h1{font:700 clamp(38px,6vw,76px)/1 Unbounded,Figtree,system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+.words p{margin:12px auto 0;font-weight:700;font-size:clamp(17px,1.7vw,22px);line-height:1.3;max-width:40em;text-wrap:balance}
+main,footer{max-width:1240px;margin:auto;padding:0 max(16px,4vw)}
+ol{list-style:none;margin:0;padding:18px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+li button{display:block;width:100%;height:100%;min-height:44px;text-align:left;font:inherit;line-height:1.35;color:#b9c8dc;background:none;border:0;border-top:4px solid #2c405f;padding:12px 4px;cursor:pointer}
+li button:hover{color:#fff}
+li [aria-current]{color:#fff;font-weight:700;border-color:#ffb052}
+#pause{font:700 16px Figtree,system-ui,sans-serif;position:absolute;right:16px;bottom:14px;color:#fff;background:#0b1526;border:0;border-radius:22px;min-height:44px;padding:0 20px;cursor:pointer;visibility:hidden}
+.ready #pause{visibility:visible}
+:focus-visible{outline:3px solid #ffb052;outline-offset:3px}
+footer{padding-block:clamp(20px,3vh,44px);text-align:center}
+footer p{margin:0 auto;max-width:36em;color:#b9c8dc}
+footer a{display:inline-block;margin:6px 0 10px;padding:8px 0;font:600 clamp(20px,3.6vw,42px)/1.15 Unbounded,Figtree,system-ui,sans-serif;letter-spacing:-.02em;color:#ffb052;text-decoration-thickness:2px;text-underline-offset:.2em}
+@media(max-width:760px){header{height:clamp(440px,66svh,680px)}ol{grid-template-columns:minmax(0,1fr);gap:0;padding-top:8px}li button{border-top:0;border-left:4px solid #2c405f;padding:9px 14px}}
+</style></head><body>
+<header>
+<canvas id="scene" role="img" aria-label="3D animation of a small white delivery robot leaving a neighbor's garage at dusk, carrying a package between two homes, picking up groceries from a market, and going home to charge"></canvas>
+<div class="words"><h1 id="name">MyRoboGo</h1><p>A delivery robot your whole neighborhood can share. Coming soon.</p></div>
+<button id="pause">Pause animation</button>
+</header>
+<main>
+<ol id="steps">
+<li><button data-t="0" data-still="2.9">A neighbor keeps the robot in their garage.</button></li>
+<li><button data-t="5.6" data-still="2.6">You sell something nearby, and the robot comes to collect it.</button></li>
+<li><button data-t="11.4" data-still="2.9">It rolls down the street to the buyer’s door.</button></li>
+<li><button data-t="17.4" data-still="2.8">It can fetch groceries or dinner for you too.</button></li>
+<li><button data-t="29" data-still="3.6">Then it goes home to charge for the next trip.</button></li>
+</ol>
+</main>
+<footer><p>Want a robot on your street?</p><a href="mailto:hello@myrobogo.com">hello@myrobogo.com</a><p>We’re still getting ready, so the service isn’t running yet.</p></footer>
+<script type="module" src="scene.js"></script>
+</body></html>
