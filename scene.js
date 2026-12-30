@@ -75,7 +75,7 @@ const polished = (color, rough, amount, tile) => {
         float tone=hh(floor(tl));diffuseColor.rgb*=(.9+.16*tone)*(1.-.5*gap)*(.92+.16*nn(vW.xz*3.));`)
       .replace('#include <opaque_fragment>', `vec2 mu=vM.xy/vM.w;mu+=(vec2(nn(vW.xz*7.),nn(vW.xz*7.+9.))-.5)*.006;vec3 rf=vec3(0.);float ws=0.;
         for(int i=0;i<9;i++){float a=float(i)*2.4,r=sqrt(float(i)/9.);vec2 o=vec2(cos(a),sin(a)*2.2)*r*.0055;float w=1.-r*.6;rf+=min(texture2D(uM,mu+o).rgb,vec3(4.))*w;ws+=w;}rf/=ws;
-        float fr=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);float wet=smoothstep(.3,.75,nn(vW.xz*.55))*.35+.75;
+        float fr=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),3.);float wet=smoothstep(.3,.75,nn(vW.xz*.55))*.35+.75;
         outgoingLight+=rf*(.10+.9*fr)*${amount.toFixed(2)}*wet*(1.-gap*.7);\n#include <opaque_fragment>`);
   };
   return m;
@@ -355,7 +355,7 @@ const fit = () => {
   renderer.setPixelRatio(quality); composer.setPixelRatio(quality); renderer.setSize(w, h, false); composer.setSize(w, h); draw();
 };
 const tick = now => {
-  if (!playing) return; const gap = now - before; before = now; t = storyAt((clockAt(t) + Math.min(.05, gap / 1000)) % LONG);
+  if (!playing) return; const gap = Math.max(0, now - before); before = now; /* a frame's time can be a little before the time playing began */ t = storyAt((clockAt(t) + Math.min(.05, gap / 1000)) % LONG);
   if (gap < 400) { slow = gap > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && quality > .7) { quality = Math.max(.7, quality * .8); slow = 0; fit(); } }
   draw(); requestAnimationFrame(tick);
 };
